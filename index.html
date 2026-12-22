@@ -7,56 +7,79 @@
 <meta name="referrer" content="no-referrer">
 <title>Réveillon 2026</title>
 <style>
-:root{--fond:#f3f5f1;--carte:#fff;--encre:#1b2a24;--doux:#55655d;--trait:#d3dbd4;--sapin:#154734;--vin:#96233a;--clair:#e4ece5;--ok:#1b6b45}
+:root{--nuit:#1d1846;--nuit2:#3a2470;--fond:#f4f1fb;--carte:#fff;--encre:#231d45;--doux:#5f597d;--trait:#e2dcf1;--vif:#c92a56;--or:#ffc94d;--ok:#12704f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--sapin);color:#fff;padding:28px 16px 24px}
-.w{max-width:980px;margin:0 auto}
-h1{font:400 clamp(38px,9vw,64px)/1.05 Georgia,"Times New Roman",serif;margin:0 0 20px}
-h2{font:400 27px/1.2 Georgia,"Times New Roman",serif;margin:0 0 14px;color:var(--sapin)}
-.tot{display:flex;flex-wrap:wrap;gap:14px 40px}
-.tot div{font-size:15px;color:#d5e4db}
-.tot b{display:block;font-size:27px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
-#etat{margin-top:16px;font-size:15px;color:#d5e4db}
-main{padding:20px 16px 50px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-section{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:20px 18px;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto}
+header{position:relative;overflow:hidden;color:#fff;padding:92px 16px 72px;background:
+ radial-gradient(1.5px 1.5px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 130px 130px,#fff,transparent),
+ radial-gradient(2px 2px at 210px 40px,#ffe9b0,transparent),radial-gradient(1px 1px at 270px 170px,#fff,transparent),
+ radial-gradient(1.5px 1.5px at 330px 95px,#d9ccff,transparent),linear-gradient(170deg,var(--nuit),var(--nuit2));
+ background-size:360px 210px,360px 210px,360px 210px,360px 210px,360px 210px,100% 100%}
+#guirlande{position:absolute;top:0;left:0;display:flex;pointer-events:none}
+#guirlande svg{flex:none;display:block}
+.amp{animation:clin 3.2s ease-in-out infinite}
+@keyframes clin{50%{opacity:.35}}
+h1{font:800 clamp(42px,10vw,76px)/1 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 22px}
+h1 span{color:var(--or)}
+h2{font-size:25px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;color:var(--nuit2)}
+.tot{display:flex;flex-wrap:wrap;gap:12px 38px}
+.tot div{font-size:15px;color:#ddd5f7}
+.tot b{display:block;font-size:30px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+.tot div:last-child b{color:var(--or)}
+#etat{margin-top:14px;font-size:15px;color:#ddd5f7}
+main{position:relative;margin-top:-44px!important;padding:0 16px 50px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+section{background:var(--carte);border-radius:20px;padding:22px 20px;min-width:0;box-shadow:0 6px 22px #2a1d6614}
 @media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.large{grid-column:1/-1}}
 label{display:block;font-size:15px;font-weight:600;margin-bottom:12px}
-input,select{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:10px;min-height:46px;border:1px solid #87968d;border-radius:7px;background:#fff;color:var(--encre)}
+input,select{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:10px 12px;min-height:48px;border:1.5px solid #928bb0;border-radius:12px;background:#fff;color:var(--encre)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
-button{font:inherit;font-weight:600;min-height:46px;padding:9px 18px;border-radius:7px;border:1px solid var(--sapin);background:var(--sapin);color:#fff;cursor:pointer}
-button.sec{background:#fff;color:var(--sapin)}
-button.mini{min-height:40px;padding:4px 10px;font-size:15px;border-color:transparent;background:none;color:var(--sapin);text-decoration:underline}
-button.sup{color:var(--vin)}
+button{font:inherit;font-weight:700;min-height:48px;padding:9px 22px;border-radius:24px;border:1.5px solid var(--vif);background:var(--vif);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.sec{background:#fff;color:var(--nuit2);border-color:var(--nuit2)}
+button.mini{min-height:40px;padding:4px 8px;font-size:15px;font-weight:600;border-color:transparent;background:none;color:var(--nuit2);text-decoration:underline;text-underline-offset:3px}
+button.sup{color:var(--vif)}
 button:disabled{opacity:.5}
-:focus-visible{outline:3px solid #d58a1c;outline-offset:2px}
-.cat{border-top:1px solid var(--trait);padding:10px 0}
-.cat h3{margin:0;font-size:17px;color:var(--vin)}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+#menu,#comptes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+header .w{padding:0 4px}
+@media(min-width:1000px){header .w{padding:0 16px}#menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat{background:var(--c);border-radius:16px;padding:14px 16px}
+.cat h3{margin:0 0 6px;font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+.ic{font-size:30px;line-height:1}
 .vide{color:var(--doux);font-size:16px;margin:0}
-.li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:5px 0}
-.li .q{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
-.li small{display:block;color:var(--doux);font-size:15px}
-.prix{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.compte{border-top:1px solid var(--trait);padding:12px 0}
-.compte .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-weight:600}
-.compte .haut span:first-child{overflow-wrap:anywhere;min-width:0}
-.compte p{margin:2px 0;color:var(--doux);font-size:16px}
-.doit{color:var(--vin)}.recoit{color:var(--ok)}
+.cat .vide{color:#4f4969}
+.li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;background:#fff;border-radius:12px;padding:9px 12px 3px;margin-top:8px}
+.li .q{flex:1 1 130px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.li small{display:block;color:var(--doux);font-size:15px;font-weight:400}
+.li>span:last-child,.compte>span:last-child{flex-basis:100%;margin-left:-8px}
+.prix{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.compte{border:1.5px solid var(--trait);border-radius:16px;padding:14px 16px 6px}
+.compte .haut{display:flex;align-items:center;gap:12px;font-weight:700}
+.nom{flex:1;min-width:0;overflow-wrap:anywhere}
+.nom small{display:block;font-size:15px;font-weight:400;color:var(--doux)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;background:var(--a)}
+.compte p{margin:8px 0 0;color:var(--doux);font-size:16px}
+.compte .haut>span:last-child{white-space:nowrap}
+.doit{color:var(--vif)}.recoit{color:var(--ok)}
 #virements{list-style:none;margin:0 0 16px;padding:0}
-#virements li{background:var(--clair);border-radius:7px;padding:11px 14px;margin-bottom:8px;overflow-wrap:anywhere}
+#virements li{background:#fff3d1;border-radius:14px;padding:13px 16px;margin-bottom:8px;overflow-wrap:anywhere}
 .act{display:flex;flex-wrap:wrap;gap:10px}
-pre{background:var(--clair);padding:12px;border-radius:7px;overflow:auto;font-size:14px}
+pre{background:var(--fond);padding:12px;border-radius:12px;overflow:auto;font-size:14px}
 ol{padding-left:22px}li{margin-bottom:8px}
-summary{cursor:pointer;font-weight:600;color:var(--sapin);padding:8px 0}
-dialog{border:0;border-radius:12px;padding:22px;width:min(440px,calc(100vw - 28px));color:var(--encre)}
-dialog::backdrop{background:#0d2219aa}
-#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--encre);color:#fff;padding:12px 18px;border-radius:8px;width:max-content;max-width:calc(100vw - 28px);z-index:9}
+summary{cursor:pointer;font-weight:700;color:var(--nuit2);padding:8px 0}
+dialog{border:0;border-radius:20px;padding:24px;width:min(440px,calc(100vw - 28px));color:var(--encre)}
+dialog::backdrop{background:#1d1846b3}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--nuit);color:#fff;padding:12px 20px;border-radius:24px;width:max-content;max-width:calc(100vw - 28px);z-index:9}
+.conf{position:fixed;top:-16px;width:10px;height:15px;border-radius:2px;pointer-events:none;z-index:8;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.amp{animation:none}.conf{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="w">
-<h1>Réveillon 2026</h1>
+<header><div id="guirlande" aria-hidden="true"></div><div class="w">
+<h1>Réveillon <span>2026</span></h1>
 <div class="tot">
 <div><b id="tTotal">0,00 €</b>dépensés au total</div>
 <div><b id="tPers">0</b>personnes</div>
@@ -89,9 +112,9 @@ dialog::backdrop{background:#0d2219aa}
 </form>
 </section>
 
-<section><h2>Le menu</h2><div id="menu"></div></section>
+<section class="large"><h2>Le menu</h2><div id="menu"></div></section>
 
-<section><h2>Les comptes</h2><div id="comptes"></div></section>
+<section class="large"><h2>Les comptes</h2><div id="comptes"></div></section>
 
 <section class="large">
 <h2>Qui rembourse qui</h2>
@@ -217,6 +240,15 @@ function calcul(){
 }
 
 /* ---------- Affichage ---------- */
+const DECO={"Apéritif":["🥂","#fff0c7"],"Entrée":["🦐","#ffe1da"],"Plat":["🍗","#fbe3c4"],"Fromage":["🧀","#fff3b8"],"Dessert":["🍰","#fddcea"],"Boissons":["🍷","#eadcf8"],"Pain":["🥖","#f3e6d3"],"Autre":["🎁","#d8efe6"]};
+const TONS=["#ffd98a","#ffc2b3","#c9e8b8","#bfe0f7","#e3cdf8","#f9c4dc"];
+$("guirlande").innerHTML=Array.from({length:Math.ceil(Math.max(screen.width,screen.height,innerWidth)/240)+1},(_,k)=>`<svg width="240" height="84" viewBox="0 0 240 84"><path d="M0 6Q120 74 240 6" fill="none" stroke="#0d0a26" stroke-width="3"/>${[.1,.3,.5,.7,.9].map((t,i)=>{const x=240*t,y=6+136*t*(1-t),c=["#ffc94d","#ff6b81","#5fd6a8","#6db8ff","#ff9f5a"][(i+k)%5];return `<g class="amp" style="animation-delay:-${((i*7+k*3)%10)/3}s"><circle cx="${x}" cy="${y+15}" r="17" fill="${c}" opacity=".22"/><ellipse cx="${x}" cy="${y+15}" rx="7" ry="10" fill="${c}"/></g><rect x="${x-4}" y="${y-1}" width="8" height="8" rx="2" fill="#0d0a26"/>`}).join("")}</svg>`).join("");
+function fete(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(let i=0;i<45;i++){const e=document.createElement("i");e.className="conf";
+    e.style.cssText=`left:${Math.random()*100}vw;background:${["#ffc94d","#ff6b81","#5fd6a8","#6db8ff","#b58cff"][i%5]};--dx:${Math.random()*160-80}px;--r:${Math.random()*1080-540}deg;animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s`;
+    document.body.append(e);setTimeout(()=>e.remove(),4000)}
+}
 const optsPart=(ps,s)=>ps.map(p=>`<option value="${esc(p.id)}"${p.id===s?" selected":""}>${esc(p.nom)}</option>`).join("");
 const optsCat=s=>CATS.map(c=>`<option${c===s?" selected":""}>${c}</option>`).join("");
 function boutons(t,id,nom){return `<span><button class="mini" data-mod="${t}" data-id="${esc(id)}" aria-label="Modifier ${esc(nom)}">Modifier</button><button class="mini sup" data-sup="${t}" data-id="${esc(id)}" aria-label="Supprimer ${esc(nom)}">Supprimer</button></span>`}
@@ -229,8 +261,8 @@ function afficher(){
   sel.innerHTML=optsPart(c.ps,garde);
   $("menu").innerHTML=CATS.map(k=>{
     const l=Object.entries(D.apports).filter(([,a])=>a.cat===k).sort((a,b)=>a[0]<b[0]?-1:1);
-    return `<div class="cat"><h3>${k}</h3>${l.length?l.map(([id,a])=>`<div class="li"><span class="q">${esc(a.quoi)}<small>${esc(D.participants[a.pid]?.nom||"")}</small></span><span class="prix">${a.prix===null?"prix à venir":euro(a.prix)}</span>${boutons("apports",id,a.quoi)}</div>`).join(""):'<p class="vide">Rien de prévu</p>'}</div>`}).join("");
-  $("comptes").innerHTML=c.ps.length?c.ps.map(p=>`<div class="compte"><div class="haut"><span>${esc(p.nom)}${p.parts>1?` (${p.parts} personnes)`:""}</span><span class="${p.solde<0?"doit":p.solde>0?"recoit":""}">${p.solde<0?"Doit "+euro(-p.solde):p.solde>0?"Reçoit "+euro(p.solde):"À jour"}</span></div><p>A payé ${euro(p.paye)}, sa part est de ${euro(p.du)}</p>${boutons("participants",p.id,p.nom)}</div>`).join(""):'<p class="vide">Aucun participant inscrit.</p>';
+    return `<div class="cat" style="--c:${DECO[k][1]}"><h3><span class="ic" aria-hidden="true">${DECO[k][0]}</span>${k}</h3>${l.length?l.map(([id,a])=>`<div class="li"><span class="q">${esc(a.quoi)}<small>${esc(D.participants[a.pid]?.nom||"")}</small></span><span class="prix">${a.prix===null?"prix à venir":euro(a.prix)}</span>${boutons("apports",id,a.quoi)}</div>`).join(""):'<p class="vide">Rien de prévu</p>'}</div>`}).join("");
+  $("comptes").innerHTML=c.ps.length?c.ps.map((p,i)=>`<div class="compte"><div class="haut"><span class="av" aria-hidden="true" style="--a:${TONS[i%6]}">${esc([...p.nom][0].toUpperCase())}</span><span class="nom">${esc(p.nom)}<small>${p.parts>1?p.parts+" personnes":"1 personne"}</small></span><span class="${p.solde<0?"doit":p.solde>0?"recoit":""}">${p.solde<0?"Doit "+euro(-p.solde):p.solde>0?"Reçoit "+euro(p.solde):"À jour"}</span></div><p>A payé ${euro(p.paye)}, sa part est de ${euro(p.du)}</p>${boutons("participants",p.id,p.nom)}</div>`).join(""):'<p class="vide">Aucun participant inscrit.</p>';
   $("virements").innerHTML=(c.vir.length?c.vir.map(v=>`<li><b>${esc(v.de)}</b> donne <b>${euro(v.m)}</b> à <b>${esc(v.a)}</b></li>`).join(""):"<li>Aucun remboursement à faire.</li>")
     +(c.inconnus?`<li>Calcul provisoire : ${c.inconnus} prix à compléter.</li>`:"");
 }
@@ -255,9 +287,9 @@ function vApp(f){
 $("fApp").cat.innerHTML=optsCat();
 $("fPart").onsubmit=async e=>{e.preventDefault();const f=e.target,v=vPart(f);if(!v)return;const id=nid();
   garder("moi",id);const p=ecrire({["participants/"+id]:v});$("fApp").pid.value=id;
-  if(await p){f.reset();dire(`${v.nom} est inscrit.`)}};
+  if(await p){f.reset();dire(`${v.nom} est inscrit.`);fete()}};
 $("fApp").onsubmit=async e=>{e.preventDefault();const f=e.target,v=vApp(f);if(!v)return;garder("moi",v.pid);
-  if(await ecrire({["apports/"+nid()]:v})){f.quoi.value="";f.prix.value="";dire("Ajouté au menu.")}};
+  if(await ecrire({["apports/"+nid()]:v})){f.quoi.value="";f.prix.value="";dire("Ajouté au menu.");fete()}};
 
 let edit=null;
 document.addEventListener("click",e=>{
