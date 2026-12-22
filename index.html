@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Réveillon 2026</title>
+<style>
+:root{--fond:#f3f5f1;--carte:#fff;--encre:#1b2a24;--doux:#55655d;--trait:#d3dbd4;--sapin:#154734;--vin:#96233a;--clair:#e4ece5;--ok:#1b6b45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--sapin);color:#fff;padding:28px 16px 24px}
+.w{max-width:980px;margin:0 auto}
+h1{font:400 clamp(38px,9vw,64px)/1.05 Georgia,"Times New Roman",serif;margin:0 0 20px}
+h2{font:400 27px/1.2 Georgia,"Times New Roman",serif;margin:0 0 14px;color:var(--sapin)}
+.tot{display:flex;flex-wrap:wrap;gap:14px 40px}
+.tot div{font-size:15px;color:#d5e4db}
+.tot b{display:block;font-size:27px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+#etat{margin-top:16px;font-size:15px;color:#d5e4db}
+main{padding:20px 16px 50px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+section{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:20px 18px;min-width:0}
+@media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.large{grid-column:1/-1}}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:10px;min-height:46px;border:1px solid #87968d;border-radius:7px;background:#fff;color:var(--encre)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+button{font:inherit;font-weight:600;min-height:46px;padding:9px 18px;border-radius:7px;border:1px solid var(--sapin);background:var(--sapin);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--sapin)}
+button.mini{min-height:40px;padding:4px 10px;font-size:15px;border-color:transparent;background:none;color:var(--sapin);text-decoration:underline}
+button.sup{color:var(--vin)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #d58a1c;outline-offset:2px}
+.cat{border-top:1px solid var(--trait);padding:10px 0}
+.cat h3{margin:0;font-size:17px;color:var(--vin)}
+.vide{color:var(--doux);font-size:16px;margin:0}
+.li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:5px 0}
+.li .q{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.li small{display:block;color:var(--doux);font-size:15px}
+.prix{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.compte{border-top:1px solid var(--trait);padding:12px 0}
+.compte .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-weight:600}
+.compte .haut span:first-child{overflow-wrap:anywhere;min-width:0}
+.compte p{margin:2px 0;color:var(--doux);font-size:16px}
+.doit{color:var(--vin)}.recoit{color:var(--ok)}
+#virements{list-style:none;margin:0 0 16px;padding:0}
+#virements li{background:var(--clair);border-radius:7px;padding:11px 14px;margin-bottom:8px;overflow-wrap:anywhere}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+pre{background:var(--clair);padding:12px;border-radius:7px;overflow:auto;font-size:14px}
+ol{padding-left:22px}li{margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;color:var(--sapin);padding:8px 0}
+dialog{border:0;border-radius:12px;padding:22px;width:min(440px,calc(100vw - 28px));color:var(--encre)}
+dialog::backdrop{background:#0d2219aa}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--encre);color:#fff;padding:12px 18px;border-radius:8px;width:max-content;max-width:calc(100vw - 28px);z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Réveillon 2026</h1>
+<div class="tot">
+<div><b id="tTotal">0,00 €</b>dépensés au total</div>
+<div><b id="tPers">0</b>personnes</div>
+<div><b id="tPart">0,00 €</b>par personne</div>
+</div>
+<div id="etat" role="status"></div>
+</div></header>
+
+<main class="w">
+<section>
+<h2>Je participe</h2>
+<form id="fPart" autocomplete="off">
+<label>Prénom<input name="nom" maxlength="40" required></label>
+<label>Nombre de personnes (2 pour un couple)<input name="parts" type="number" min="1" max="20" step="1" value="1" required inputmode="numeric"></label>
+<button>M'inscrire</button>
+</form>
+</section>
+
+<section>
+<h2>J'apporte</h2>
+<p class="vide" id="sansPart">Inscrivez d'abord un participant.</p>
+<form id="fApp" autocomplete="off" hidden>
+<div class="duo">
+<label>Qui<select name="pid" required></select></label>
+<label>Type<select name="cat"></select></label>
+</div>
+<label>Quoi<input name="quoi" maxlength="80" placeholder="Saumon fumé" required></label>
+<label>Prix payé en € (vide si pas encore connu)<input name="prix" inputmode="decimal" placeholder="24,50"></label>
+<button>Ajouter</button>
+</form>
+</section>
+
+<section><h2>Le menu</h2><div id="menu"></div></section>
+
+<section><h2>Les comptes</h2><div id="comptes"></div></section>
+
+<section class="large">
+<h2>Qui rembourse qui</h2>
+<ul id="virements"></ul>
+<div class="act">
+<button id="bRecap" class="sec">Copier le récapitulatif</button>
+<button id="bLien" class="sec" hidden>Copier le lien d'invitation</button>
+</div>
+</section>
+
+<section class="large" id="config" hidden>
+<h2>Partager avec les participants</h2>
+<p>Pour l'instant, cette page n'enregistre que sur cet appareil. Si vous êtes invité, demandez à l'organisateur le lien d'invitation complet.</p>
+<details>
+<summary>Je suis l'organisateur : activer le partage</summary>
+<ol>
+<li>Ouvrez <b>console.firebase.google.com</b> avec un compte Google et créez un projet (gratuit, sans carte bancaire).</li>
+<li>Dans le menu, ouvrez <b>Realtime Database</b>, puis <b>Créer une base de données</b>. Choisissez l'Europe (Belgique) et le <b>mode verrouillé</b>.</li>
+<li>Dans l'onglet <b>Règles</b>, remplacez tout le texte par celui-ci, puis cliquez sur <b>Publier</b> :
+<pre id="regles">{
+  "rules": {
+    "reveillon": {
+      "$code": {
+        ".read": "$code.length >= 20",
+        ".write": "$code.length >= 20"
+      }
+    }
+  }
+}</pre>
+<button id="bRegles" class="sec" type="button">Copier les règles</button></li>
+<li>Dans l'onglet <b>Données</b>, copiez l'adresse de la base (elle commence par https://) et collez-la ici :</li>
+</ol>
+<form id="fConf"><label>Adresse de la base<input name="url" required placeholder="https://mon-projet-default-rtdb.europe-west1.firebasedatabase.app"></label>
+<button>Activer le partage</button></form>
+</details>
+</section>
+</main>
+
+<dialog id="dlg"><h2 id="dT"></h2><form id="fEdit" autocomplete="off"><div id="dC"></div>
+<div class="act"><button>Enregistrer</button><button type="button" class="sec" id="dX">Annuler</button></div></form></dialog>
+<div id="msg" role="alert" hidden></div>
+
+<script>
+"use strict";
+const CATS=["Apéritif","Entrée","Plat","Fromage","Dessert","Boissons","Pain","Autre"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const euro=c=>(c/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const CLE="reveillon2026-";
+const lire=k=>{try{return JSON.parse(localStorage.getItem(CLE+k))}catch{return null}};
+const garder=(k,v)=>{try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch{}};
+const alea=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
+const nid=()=>Date.now().toString(36)+alea(5);
+
+let D={participants:{},apports:{}}, conf=null, flux=null, enCours=0, version=0;
+
+/* ---------- Données ---------- */
+function propre(d){
+  const r={participants:{},apports:{}};
+  for(const [id,p] of Object.entries(d?.participants||{})) if(p&&p.nom)
+    r.participants[id]={nom:String(p.nom),parts:Math.min(20,Math.max(1,Math.round(+p.parts)||1))};
+  for(const [id,a] of Object.entries(d?.apports||{})) if(a&&r.participants[a.pid])
+    r.apports[id]={pid:a.pid,cat:CATS.includes(a.cat)?a.cat:"Autre",quoi:String(a.quoi||""),prix:Number.isFinite(a.prix)&&a.prix>=0?Math.round(a.prix):null};
+  return r;
+}
+const hoteOk=h=>/^[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/.test(h);
+const adr=()=>`https://${conf.b}/reveillon/${conf.c}.json`;
+function etat(t){$("etat").textContent=t}
+
+async function charger(){
+  if(!conf||enCours) return;
+  const v=version;
+  try{
+    const r=await fetch(adr(),{cache:"no-store"});
+    if(!r.ok) throw Error(r.status);
+    const d=await r.json();
+    if(v!==version||enCours) return;      // une saisie a eu lieu entre-temps
+    D=propre(d);afficher();etat("Données partagées, à jour");
+  }catch(e){etat(["401","403"].includes(e.message)?"Accès refusé par la base : vérifiez les règles Firebase":"Connexion impossible, nouvel essai automatique")}
+}
+/* maj : { "participants/id": valeur ou null, ... } */
+async function ecrire(maj){
+  const avant=JSON.stringify(D);
+  for(const [k,v] of Object.entries(maj)){const [t,id]=k.split("/");if(v===null)delete D[t][id];else D[t][id]=v}
+  version++;afficher();
+  if(!conf){garder("local",D);return true}
+  enCours++;let ok=false;
+  try{const r=await fetch(adr(),{method:"PATCH",body:JSON.stringify(maj)});ok=r.ok}catch{}
+  enCours--;
+  if(!ok){if(!enCours){D=JSON.parse(avant);afficher()}dire("Non enregistré : vérifiez votre connexion et recommencez.")}
+  charger();
+  return ok;
+}
+function brancher(){
+  $("config").hidden=!!conf;$("bLien").hidden=!conf;
+  if(!conf){D=propre(lire("local"));afficher();etat("Mode essai : enregistré sur cet appareil seulement");return}
+  etat("Chargement…");charger();
+  if(flux)flux.close();
+  try{flux=new EventSource(adr());flux.addEventListener("put",charger);flux.addEventListener("patch",charger)}catch{}
+}
+setInterval(()=>{if(!document.hidden)charger()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)charger()});
+
+/* ---------- Calculs, en centimes ---------- */
+function calcul(){
+  const ps=Object.entries(D.participants).sort((a,b)=>a[0]<b[0]?-1:1).map(([id,p])=>({id,...p,paye:0}));
+  const par=Object.fromEntries(ps.map(p=>[p.id,p]));
+  let total=0,parts=0,cumul=0,inconnus=0;
+  for(const a of Object.values(D.apports)){if(a.prix===null)inconnus++;total+=a.prix||0;if(par[a.pid])par[a.pid].paye+=a.prix||0}
+  for(const p of ps)parts+=p.parts;
+  for(const p of ps){const d=Math.round(total*cumul/parts);cumul+=p.parts;p.du=Math.round(total*cumul/parts)-d;p.solde=p.paye-p.du}
+  const doit=ps.filter(p=>p.solde<0).map(p=>({nom:p.nom,m:-p.solde}));
+  const recoit=ps.filter(p=>p.solde>0).map(p=>({nom:p.nom,m:p.solde}));
+  const vir=[];
+  while(doit.length&&recoit.length){
+    doit.sort((a,b)=>b.m-a.m);recoit.sort((a,b)=>b.m-a.m);
+    const m=Math.min(doit[0].m,recoit[0].m);
+    vir.push({de:doit[0].nom,a:recoit[0].nom,m});
+    doit[0].m-=m;recoit[0].m-=m;
+    if(!doit[0].m)doit.shift();if(!recoit[0].m)recoit.shift();
+  }
+  return{ps,total,parts,inconnus,vir};
+}
+
+/* ---------- Affichage ---------- */
+const optsPart=(ps,s)=>ps.map(p=>`<option value="${esc(p.id)}"${p.id===s?" selected":""}>${esc(p.nom)}</option>`).join("");
+const optsCat=s=>CATS.map(c=>`<option${c===s?" selected":""}>${c}</option>`).join("");
+function boutons(t,id,nom){return `<span><button class="mini" data-mod="${t}" data-id="${esc(id)}" aria-label="Modifier ${esc(nom)}">Modifier</button><button class="mini sup" data-sup="${t}" data-id="${esc(id)}" aria-label="Supprimer ${esc(nom)}">Supprimer</button></span>`}
+function afficher(){
+  const c=calcul();
+  $("tTotal").textContent=euro(c.total);$("tPers").textContent=c.parts;
+  $("tPart").textContent=euro(c.parts?c.total/c.parts:0);
+  const f=$("fApp"),sel=f.pid,garde=sel.value||lire("moi");
+  f.hidden=!c.ps.length;$("sansPart").hidden=!!c.ps.length;
+  sel.innerHTML=optsPart(c.ps,garde);
+  $("menu").innerHTML=CATS.map(k=>{
+    const l=Object.entries(D.apports).filter(([,a])=>a.cat===k).sort((a,b)=>a[0]<b[0]?-1:1);
+    return `<div class="cat"><h3>${k}</h3>${l.length?l.map(([id,a])=>`<div class="li"><span class="q">${esc(a.quoi)}<small>${esc(D.participants[a.pid]?.nom||"")}</small></span><span class="prix">${a.prix===null?"prix à venir":euro(a.prix)}</span>${boutons("apports",id,a.quoi)}</div>`).join(""):'<p class="vide">Rien de prévu</p>'}</div>`}).join("");
+  $("comptes").innerHTML=c.ps.length?c.ps.map(p=>`<div class="compte"><div class="haut"><span>${esc(p.nom)}${p.parts>1?` (${p.parts} personnes)`:""}</span><span class="${p.solde<0?"doit":p.solde>0?"recoit":""}">${p.solde<0?"Doit "+euro(-p.solde):p.solde>0?"Reçoit "+euro(p.solde):"À jour"}</span></div><p>A payé ${euro(p.paye)}, sa part est de ${euro(p.du)}</p>${boutons("participants",p.id,p.nom)}</div>`).join(""):'<p class="vide">Aucun participant inscrit.</p>';
+  $("virements").innerHTML=(c.vir.length?c.vir.map(v=>`<li><b>${esc(v.de)}</b> donne <b>${euro(v.m)}</b> à <b>${esc(v.a)}</b></li>`).join(""):"<li>Aucun remboursement à faire.</li>")
+    +(c.inconnus?`<li>Calcul provisoire : ${c.inconnus} prix à compléter.</li>`:"");
+}
+let tm;function dire(t){const m=$("msg");m.textContent=t;m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,4500)}
+async function copier(t,ok){try{await navigator.clipboard.writeText(t);dire(ok)}catch{prompt("Copiez ce texte :",t)}}
+
+/* ---------- Saisie ---------- */
+function lirePrix(s){s=s.replace(/[\s€]/g,"").replace(",",".");if(!s)return null;return /^\d{1,5}(\.\d{1,2})?$/.test(s)?Math.round(+s*100):NaN}
+function vPart(f,id){
+  const nom=f.nom.value.trim();
+  if(!nom){dire("Indiquez un prénom.");return}
+  if(Object.entries(D.participants).some(([i,p])=>i!==id&&p.nom.toLowerCase()===nom.toLowerCase())){dire(`« ${nom} » est déjà inscrit. Ajoutez une initiale.`);return}
+  return{nom,parts:+f.parts.value};
+}
+function vApp(f){
+  const quoi=f.quoi.value.trim(),prix=lirePrix(f.prix.value);
+  if(!quoi){dire("Indiquez ce que vous apportez.");return}
+  if(Number.isNaN(prix)){dire("Prix non valide. Exemple : 24,50");return}
+  if(!D.participants[f.pid.value]){dire("Choisissez un participant.");return}
+  return{pid:f.pid.value,cat:f.cat.value,quoi,prix};
+}
+$("fApp").cat.innerHTML=optsCat();
+$("fPart").onsubmit=async e=>{e.preventDefault();const f=e.target,v=vPart(f);if(!v)return;const id=nid();
+  garder("moi",id);const p=ecrire({["participants/"+id]:v});$("fApp").pid.value=id;
+  if(await p){f.reset();dire(`${v.nom} est inscrit.`)}};
+$("fApp").onsubmit=async e=>{e.preventDefault();const f=e.target,v=vApp(f);if(!v)return;garder("moi",v.pid);
+  if(await ecrire({["apports/"+nid()]:v})){f.quoi.value="";f.prix.value="";dire("Ajouté au menu.")}};
+
+let edit=null;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-mod],[data-sup]");if(!b)return;
+  const id=b.dataset.id,t=b.dataset.mod||b.dataset.sup,o=D[t][id];if(!o)return;
+  if(b.dataset.sup){
+    if(t==="apports"){if(confirm(`Supprimer « ${o.quoi} » ?`))ecrire({["apports/"+id]:null});return}
+    const l=Object.entries(D.apports).filter(([,a])=>a.pid===id);
+    if(confirm(`Supprimer ${o.nom}${l.length?` et ses ${l.length} apport(s)`:""} ?`))
+      ecrire(Object.fromEntries([["participants/"+id,null],...l.map(([i])=>["apports/"+i,null])]));
+    return;
+  }
+  edit={t,id};$("dT").textContent="Modifier";
+  $("dC").innerHTML=t==="participants"
+   ?`<label>Prénom<input name="nom" maxlength="40" required value="${esc(o.nom)}"></label><label>Nombre de personnes<input name="parts" type="number" min="1" max="20" step="1" required value="${o.parts}"></label>`
+   :`<label>Qui<select name="pid">${optsPart(calcul().ps,o.pid)}</select></label><label>Type<select name="cat">${optsCat(o.cat)}</select></label><label>Quoi<input name="quoi" maxlength="80" required value="${esc(o.quoi)}"></label><label>Prix payé en €<input name="prix" inputmode="decimal" value="${o.prix===null?"":(o.prix/100).toFixed(2).replace(".",",")}"></label>`;
+  $("dlg").showModal();
+});
+$("dX").onclick=()=>$("dlg").close();
+$("fEdit").onsubmit=async e=>{e.preventDefault();
+  if(!D[edit.t][edit.id]){$("dlg").close();dire("Cette ligne vient d'être supprimée.");return}
+  const v=edit.t==="participants"?vPart(e.target,edit.id):vApp(e.target);
+  if(v&&await ecrire({[edit.t+"/"+edit.id]:v}))$("dlg").close()};
+
+/* ---------- Partage ---------- */
+const lien=()=>location.href.split("#")[0]+`#b=${conf.b}&c=${conf.c}`;
+$("bLien").onclick=()=>copier(lien(),"Lien copié. Envoyez-le aux participants.");
+$("bRegles").onclick=()=>copier($("regles").textContent,"Règles copiées.");
+$("bRecap").onclick=()=>{const c=calcul();
+  copier(["Réveillon 2026",`Total : ${euro(c.total)} pour ${c.parts} personnes, soit ${euro(c.parts?c.total/c.parts:0)} par personne`,"",
+   ...CATS.flatMap(k=>{const l=Object.values(D.apports).filter(a=>a.cat===k);return l.length?[`${k} : ${l.map(a=>`${a.quoi} (${D.participants[a.pid]?.nom})`).join(", ")}`]:[]}),"",
+   ...(c.vir.length?c.vir.map(v=>`${v.de} donne ${euro(v.m)} à ${v.a}`):["Aucun remboursement à faire"]),
+   ...(c.inconnus?[`Calcul provisoire : ${c.inconnus} prix à compléter`]:[])].join("\n"),"Récapitulatif copié.")};
+$("fConf").onsubmit=async e=>{e.preventDefault();
+  const b=e.target.url.value.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"");
+  if(!hoteOk(b)){dire("Adresse non reconnue. Elle finit par firebasedatabase.app ou firebaseio.com");return}
+  const bt=e.target.querySelector("button");bt.disabled=true;
+  const essai={b,c:alea(24)};
+  try{
+    const r=await fetch(`https://${b}/reveillon/${essai.c}.json`,{method:"PUT",body:JSON.stringify({...D,cree:Date.now()})});
+    if(r.ok){conf=essai;garder("conf",conf);history.replaceState(null,"",lien());brancher();dire("Partage activé. Copiez le lien d'invitation.")}
+    else dire(r.status===401||r.status===403?"Accès refusé : publiez les règles de l'étape 3.":"Base introuvable : vérifiez l'adresse.");
+  }catch{dire("Base injoignable : vérifiez l'adresse et la connexion.")}
+  bt.disabled=false};
+
+function demarrer(){
+  const h=new URLSearchParams(location.hash.slice(1)),b=h.get("b"),c=h.get("c");
+  if(b&&c&&hoteOk(b)&&/^[a-z0-9]{20,40}$/.test(c)){conf={b,c};garder("conf",conf)}
+  else conf=lire("conf");
+  brancher();
+}
+window.addEventListener("hashchange",demarrer);
+demarrer();
+</script>
+</body>
+</html>
