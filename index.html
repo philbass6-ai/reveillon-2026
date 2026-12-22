@@ -205,7 +205,7 @@ async function charger(){
 const canalOk=c=>typeof c==="string"&&/^reveillon-[a-z0-9]{20}$/.test(c);
 async function notifier(message){
   if(!canal||!message)return false;
-  try{return (await fetch("https://ntfy.sh/",{method:"POST",keepalive:true,body:JSON.stringify({topic:canal,title:"Réveillon 2026",message})})).ok}catch{return false}
+  try{return (await fetch(`https://ntfy.sh/${canal}?title=${encodeURIComponent("Réveillon 2026")}`,{method:"POST",body:message})).ok}catch{return false}
 }
 function decrire(maj,av){
   const l=[],pers=n=>n>1?n+" personnes":"1 personne";
