@@ -122,6 +122,7 @@ dialog::backdrop{background:#1d1846b3}
 <div class="act">
 <button id="bRecap" class="sec">Copier le récapitulatif</button>
 <button id="bLien" class="sec" hidden>Copier le lien d'invitation</button>
+<button id="bNotif" class="sec" hidden>M'avertir des changements</button>
 </div>
 </section>
 
@@ -155,6 +156,11 @@ dialog::backdrop{background:#1d1846b3}
 
 <dialog id="dlg"><h2 id="dT"></h2><form id="fEdit" autocomplete="off"><div id="dC"></div>
 <div class="act"><button>Enregistrer</button><button type="button" class="sec" id="dX">Annuler</button></div></form></dialog>
+<dialog id="dlgN"><h2>M'avertir des changements</h2>
+<ol><li>Installez l'application gratuite <b>ntfy</b> sur votre téléphone.</li>
+<li>Dans ntfy, appuyez sur <b>+</b> et collez ce nom de canal, sans rien changer d'autre :<pre id="canal" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px"></pre></li>
+<li>Validez, puis envoyez un essai.</li></ol>
+<div class="act"><button type="button" id="bCanal">Copier le canal</button><button type="button" class="sec" id="bEssai">Envoyer un essai</button><button type="button" class="sec" id="bFerme">Fermer</button></div></dialog>
 <div id="msg" role="alert" hidden></div>
 
 <script>
@@ -169,7 +175,7 @@ const garder=(k,v)=>{try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch{}};
 const alea=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
 const nid=()=>Date.now().toString(36)+alea(5);
 
-let D={participants:{},apports:{}}, conf=null, flux=null, enCours=0, version=0;
+let D={participants:{},apports:{}}, conf=null, flux=null, enCours=0, version=0, canal=null;
 
 /* ---------- Données ---------- */
 function propre(d){
@@ -192,8 +198,29 @@ async function charger(){
     if(!r.ok) throw Error(r.status);
     const d=await r.json();
     if(v!==version||enCours) return;      // une saisie a eu lieu entre-temps
-    D=propre(d);afficher();etat("Données partagées, à jour");
+    D=propre(d);canal=canalOk(d?.notif)?d.notif:null;afficher();etat("Données partagées, à jour");
   }catch(e){etat(["401","403"].includes(e.message)?"Accès refusé par la base : vérifiez les règles Firebase":"Connexion impossible, nouvel essai automatique")}
+}
+/* ---------- Notifications (ntfy) ---------- */
+const canalOk=c=>typeof c==="string"&&/^reveillon-[a-z0-9]{20}$/.test(c);
+async function notifier(message){
+  if(!canal||!message)return false;
+  try{return (await fetch("https://ntfy.sh/",{method:"POST",keepalive:true,body:JSON.stringify({topic:canal,title:"Réveillon 2026",message})})).ok}catch{return false}
+}
+function decrire(maj,av){
+  const l=[],pers=n=>n>1?n+" personnes":"1 personne";
+  for(const [k,v] of Object.entries(maj)){
+    const [t,id]=k.split("/"),o=av[t][id];
+    if(v&&o&&Object.keys(v).every(x=>v[x]===o[x]))continue;
+    if(t==="participants"){
+      if(!v){l.push(`Participant retiré : ${o?.nom||""}`);break}
+      l.push(o?`Inscription modifiée : ${v.nom} (${pers(v.parts)})`:`Nouvel inscrit : ${v.nom} (${pers(v.parts)})`);
+    }else{
+      const a=v||o;if(!a)continue;
+      l.push(`${!v?"Supprimé":o?"Modifié":"Ajouté"} : ${a.quoi} (${a.cat}), ${av.participants[a.pid]?.nom||""}${v?", "+(a.prix===null?"prix à venir":euro(a.prix)):""}`);
+    }
+  }
+  return l.join("\n");
 }
 /* maj : { "participants/id": valeur ou null, ... } */
 async function ecrire(maj){
@@ -205,11 +232,12 @@ async function ecrire(maj){
   try{const r=await fetch(adr(),{method:"PATCH",body:JSON.stringify(maj)});ok=r.ok}catch{}
   enCours--;
   if(!ok){if(!enCours){D=JSON.parse(avant);afficher()}dire("Non enregistré : vérifiez votre connexion et recommencez.")}
+  if(ok)notifier(decrire(maj,JSON.parse(avant)));
   charger();
   return ok;
 }
 function brancher(){
-  $("config").hidden=!!conf;$("bLien").hidden=!conf;
+  $("config").hidden=!!conf;$("bLien").hidden=$("bNotif").hidden=!conf;
   if(!conf){D=propre(lire("local"));afficher();etat("Mode essai : enregistré sur cet appareil seulement");return}
   etat("Chargement…");charger();
   if(flux)flux.close();
@@ -317,6 +345,19 @@ $("fEdit").onsubmit=async e=>{e.preventDefault();
 /* ---------- Partage ---------- */
 const lien=()=>location.href.split("#")[0]+`#b=${conf.b}&c=${conf.c}`;
 $("bLien").onclick=()=>copier(lien(),"Lien copié. Envoyez-le aux participants.");
+$("bNotif").onclick=async()=>{
+  const b=$("bNotif");b.disabled=true;
+  try{
+    const u=adr().replace(/\.json$/,"/notif.json"),r=await fetch(u,{cache:"no-store"});
+    if(!r.ok)throw 0;
+    let c=await r.json();
+    if(!canalOk(c)){c="reveillon-"+alea(20);if(!(await fetch(u,{method:"PUT",body:JSON.stringify(c)})).ok)throw 0}
+    canal=c;$("canal").textContent=c;$("dlgN").showModal();
+  }catch{dire("Connexion impossible, réessayez.")}
+  b.disabled=false};
+$("bCanal").onclick=async()=>{const b=$("bCanal");try{await navigator.clipboard.writeText(canal);b.textContent="Canal copié"}catch{getSelection().selectAllChildren($("canal"))}setTimeout(()=>b.textContent="Copier le canal",2500)};
+$("bEssai").onclick=async()=>{const b=$("bEssai");b.textContent=await notifier("Essai réussi : vous serez prévenu à chaque changement.")?"Essai envoyé":"Échec de l'envoi";setTimeout(()=>b.textContent="Envoyer un essai",3000)};
+$("bFerme").onclick=()=>$("dlgN").close();
 $("bRegles").onclick=()=>copier($("regles").textContent,"Règles copiées.");
 $("bRecap").onclick=()=>{const c=calcul();
   copier(["Réveillon 2026",`Total : ${euro(c.total)} pour ${c.parts} personnes, soit ${euro(c.parts?c.total/c.parts:0)} par personne`,"",
